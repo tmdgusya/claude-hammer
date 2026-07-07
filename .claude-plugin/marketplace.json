@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "claude-hammer marketplace: Claude Code build of the glm-hammer harness",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
