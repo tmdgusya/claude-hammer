@@ -22,7 +22,7 @@ if (hooks) {
       for (const h of group.hooks) entries.push({ event, h });
     }
   }
-  check('exactly 8 hook entries', entries.length === 8, `got ${entries.length}`);
+  check('exactly 9 hook entries', entries.length === 9, `got ${entries.length}`);
 
   for (const { event, h } of entries) {
     check(`[${event}] type is command`, h.type === 'command', h.type);

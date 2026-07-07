@@ -20,6 +20,7 @@
         "hooks": [
           { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/plan-gate.js", "timeout": 10 },
           { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/token-gate.js", "timeout": 10 },
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/deck-gate.js", "timeout": 10 },
           { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/comment-checker.js", "timeout": 10 },
           { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/edit-diagnostics.js", "timeout": 15 }
         ]
