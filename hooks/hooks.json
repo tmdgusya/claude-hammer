@@ -1,0 +1,42 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/session-start.js", "timeout": 10 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/route-intent.js", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/plan-gate.js", "timeout": 10 },
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/token-gate.js", "timeout": 10 },
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/comment-checker.js", "timeout": 10 },
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/edit-diagnostics.js", "timeout": 15 }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/dispatch-log.js", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "GLM_HAMMER_EMIT=claude node ${CLAUDE_PLUGIN_ROOT}/glm-hammer/hooks/scripts/stop-gate.js", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}
